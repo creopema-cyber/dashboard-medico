@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Médico</title>
+    <title>Dashboard Médico Pro</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -25,7 +25,6 @@
         .chart-hint { display: none; position: absolute; top: 0; right: 0; font-size: 0.75rem; color: #6366f1; background: #e0e7ff; padding: 2px 8px; border-radius: 12px; font-weight: bold;}
         .chart-container:hover .chart-hint { display: block; }
         
-        /* Estilos para barras de progreso personalizadas */
         .progress-bar-bg { background-color: #e2e8f0; border-radius: 9999px; height: 6px; width: 100%; overflow: hidden; }
         .progress-bar-fill { height: 100%; border-radius: 9999px; transition: width 0.5s ease-in-out; }
     </style>
@@ -36,11 +35,8 @@
         <div class="flex flex-col items-center space-y-8">
             <div class="text-orange-500 text-2xl mb-4"><i class="fa-solid fa-chart-pie"></i></div>
             <button class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-500 sidebar-icon text-lg"><i class="fa-solid fa-tv"></i></button>
-            
             <button id="btn-nav-folder" class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-500 sidebar-icon text-lg cursor-pointer transition" title="Gestión de Desestimados"><i class="fa-solid fa-folder-open"></i></button>
-            
             <button id="btn-nav-main" class="w-10 h-10 rounded-xl flex items-center justify-center active-icon text-lg shadow-md shadow-indigo-200 cursor-pointer transition" title="Resumen General"><i class="fa-solid fa-house"></i></button>
-            
             <button class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-500 sidebar-icon text-lg"><i class="fa-solid fa-award"></i></button>
             <button class="w-10 h-10 rounded-xl flex items-center justify-center text-gray-500 sidebar-icon text-lg"><i class="fa-solid fa-users"></i></button>
         </div>
@@ -53,21 +49,21 @@
             <header class="flex justify-between items-center mb-6 flex-shrink-0">
                 <div>
                     <h1 class="text-3xl font-bold text-gray-900">Resumen General 📊</h1>
-                    <p class="text-sm text-gray-500 mt-1">Seguimiento de Pendientes y Estados sincronizado en la nube</p>
+                    <p class="text-sm text-gray-500 mt-1">Matriz de seguimiento sincronizada directamente desde la nube</p>
                 </div>
                 <div class="flex items-center gap-3">
                     <input type="file" id="excel-upload" accept=".xlsx, .xls, .csv" class="hidden">
                     
-                    <button id="btn-sync-drive" class="flex items-center gap-2 px-5 py-2.5 bg-emerald-500 text-white rounded-xl shadow-sm text-sm font-medium hover:bg-emerald-600 transition cursor-pointer">
+                    <button id="btn-sync-drive" class="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 text-white rounded-xl shadow-sm text-sm font-medium hover:bg-indigo-700 transition cursor-pointer">
                         <i class="fa-brands fa-google-drive"></i>
-                        <span id="sync-text">Sincronizar Drive</span>
+                        <span id="sync-text">Sincronizar Cloud</span>
                     </button>
                     
-                    <button id="btn-config-drive" class="w-10 h-10 rounded-xl bg-gray-100 text-gray-600 flex items-center justify-center hover:bg-gray-200 transition cursor-pointer" title="Configurar ID de Google Sheet">
+                    <button id="btn-config-drive" class="w-10 h-10 rounded-xl bg-gray-100 text-gray-600 flex items-center justify-center hover:bg-gray-200 transition cursor-pointer" title="Configurar Enlace de Google Sheet">
                         <i class="fa-solid fa-link"></i>
                     </button>
 
-                    <button onclick="document.getElementById('excel-upload').click()" class="w-10 h-10 rounded-xl bg-gray-100 text-gray-600 flex items-center justify-center hover:bg-gray-200 transition cursor-pointer" title="Importar archivo manualmente">
+                    <button onclick="document.getElementById('excel-upload').click()" class="w-10 h-10 rounded-xl bg-gray-100 text-gray-600 flex items-center justify-center hover:bg-gray-200 transition cursor-pointer" title="Cargar archivo local (Backup)">
                         <i class="fa-solid fa-file-import"></i>
                     </button>
                 </div>
@@ -106,14 +102,14 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 flex-shrink-0">
                 <div class="bg-white p-5 rounded-xl shadow-sm lg:col-span-1 chart-container">
-                    <span class="chart-hint"><i class="fa-solid fa-hand-pointer"></i> Clic para filtrar tabla</span>
+                    <span class="chart-hint"><i class="fa-solid fa-hand-pointer"></i> Filtro rápido</span>
                     <h3 class="font-bold text-gray-800 mb-3">Volumen General</h3>
                     <div class="relative h-48 w-full">
                         <canvas id="barChartEstados"></canvas>
                     </div>
                 </div>
                 <div class="bg-white p-5 rounded-xl shadow-sm lg:col-span-2 flex flex-col chart-container">
-                    <span class="chart-hint"><i class="fa-solid fa-hand-pointer"></i> Clic para filtrar tabla</span>
+                    <span class="chart-hint"><i class="fa-solid fa-hand-pointer"></i> Filtro rápido</span>
                     <h3 class="font-bold text-gray-800 mb-2 w-full text-left">Pendientes por Área</h3>
                     <div class="relative h-48 w-full flex justify-center">
                         <canvas id="areaChartEstados"></canvas>
@@ -123,14 +119,14 @@
 
             <div class="bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col flex-1 min-h-0">
                 <div class="px-5 py-3 border-b border-gray-100 flex justify-between items-center bg-gray-50 flex-shrink-0">
-                    <h3 class="font-bold text-gray-800">Matriz de Seguimiento</h3>
+                    <h3 class="font-bold text-gray-800">Matriz Activa</h3>
                     <div class="relative flex items-center gap-2">
                         <button id="btnLimpiar" class="hidden text-xs text-gray-500 hover:text-red-500 underline mr-2">Limpiar filtro</button>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                                 <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
                             </div>
-                            <input type="text" id="searchInput" class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-64 pl-10 p-2 shadow-sm" placeholder="Buscar DNI, Área, Estado...">
+                            <input type="text" id="searchInput" class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-64 pl-10 p-2 shadow-sm" placeholder="Buscar DNI, Paciente, Área...">
                         </div>
                     </div>
                 </div>
@@ -138,24 +134,23 @@
                     <table class="w-full text-left text-sm text-gray-600 whitespace-nowrap min-w-max" id="mainTable">
                         <thead class="bg-white text-xs uppercase text-gray-700 sticky top-0 z-10 shadow-sm outline outline-1 outline-gray-200">
                             <tr>
-                                <th class="px-5 py-4 font-semibold">Días Pend.</th>
-                                <th class="px-5 py-4 font-semibold">Fecha</th>
+                                <th class="px-5 py-4 font-semibold text-center">Días Pend.</th>
+                                <th class="px-5 py-4 font-semibold">Fecha Atención</th>
                                 <th class="px-5 py-4 font-semibold">DNI</th>
                                 <th class="px-5 py-4 font-semibold">Tipo de Examen</th>
                                 <th class="px-5 py-4 font-semibold">Paciente</th>
-                                <th class="px-5 py-4 font-semibold">Área</th>
-                                <th class="px-5 py-4 font-semibold">Tipo de Pendiente</th>
+                                <th class="px-5 py-4 font-semibold">Área Responsable</th>
+                                <th class="px-5 py-4 font-semibold">Tipo Pendiente</th>
                                 <th class="px-5 py-4 font-semibold text-center">Estado</th>
-                                <th class="px-5 py-4 font-semibold text-center">Rev (Lect)</th>
+                                <th class="px-5 py-4 font-semibold text-center">Lecturado</th>
                                 <th class="px-5 py-4 font-semibold text-center">Auditado</th>
                             </tr>
                         </thead>
                         <tbody id="table-body-datos" class="divide-y divide-gray-100">
                             <tr id="empty-state">
                                 <td colspan="10" class="px-5 py-24 text-center text-gray-400">
-                                    <i class="fa-brands fa-google-drive text-6xl mb-4 text-gray-300"></i><br>
-                                    <span class="text-xl font-medium">El espacio de trabajo está vacío</span><br>
-                                    Haz clic en "Sincronizar Drive" para conectar tu hoja de cálculo.
+                                    <i class="fa-solid fa-spinner fa-spin text-6xl mb-4 text-indigo-500"></i><br>
+                                    <span class="text-xl font-medium text-gray-600">Cargando base de datos en tiempo real...</span>
                                 </td>
                             </tr>
                         </tbody>
@@ -167,40 +162,39 @@
         <div id="view-folder" class="hidden flex-col h-full w-full">
             <header class="flex justify-between items-center mb-6 flex-shrink-0">
                 <div>
-                    <h1 class="text-3xl font-bold text-gray-900">Dashboard Desestimados 📂</h1>
-                    <p class="text-sm text-gray-500 mt-1">Análisis detallado de desistimientos adaptado al nuevo formato visual.</p>
+                    <h1 class="text-3xl font-bold text-gray-900">Módulo de Desestimados 📂</h1>
+                    <p class="text-sm text-gray-500 mt-1">Análisis pormenorizado de casos de desestimiento y estados de control.</p>
                 </div>
             </header>
 
             <div class="flex-1 min-h-0 overflow-y-auto pb-6 pr-2">
                 <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 h-full">
-                    
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col lg:col-span-1 h-full">
                         <div class="flex justify-between items-center mb-6">
-                            <h3 class="font-bold text-gray-800 text-lg">Top Áreas</h3>
-                            <i class="fa-solid fa-ellipsis text-gray-400 cursor-pointer"></i>
+                            <h3 class="font-bold text-gray-800 text-lg">Top Sectores afect.</h3>
+                            <i class="fa-solid fa-ellipsis text-gray-400"></i>
                         </div>
                         <div id="left-areas-list" class="flex flex-col gap-5 overflow-y-auto pr-2">
-                            <div class="text-center text-sm text-gray-400 py-10">Esperando datos...</div>
+                            <div class="text-center text-sm text-gray-400 py-10">Esperando sincronización...</div>
                         </div>
                     </div>
 
                     <div class="flex flex-col gap-6 lg:col-span-2 h-full">
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                             <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center items-center">
-                                <span class="text-xs text-gray-500 font-semibold mb-1">Total Desestim.</span>
+                                <span class="text-xs text-gray-500 font-semibold mb-1">Desestimados</span>
                                 <span class="text-2xl font-black text-gray-800" id="metric-total-des">0</span>
                             </div>
                             <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center items-center">
-                                <span class="text-xs text-gray-500 font-semibold mb-1">EMO</span>
+                                <span class="text-xs text-gray-500 font-semibold mb-1">Casos EMO</span>
                                 <span class="text-2xl font-black text-rose-500" id="metric-emo">0</span>
                             </div>
                             <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center items-center">
-                                <span class="text-xs text-gray-500 font-semibold mb-1">EMPO</span>
+                                <span class="text-xs text-gray-500 font-semibold mb-1">Casos EMPO</span>
                                 <span class="text-2xl font-black text-amber-500" id="metric-empo">0</span>
                             </div>
                             <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center items-center">
-                                <span class="text-xs text-gray-500 font-semibold mb-1">PEMAS</span>
+                                <span class="text-xs text-gray-500 font-semibold mb-1">Casos PEMAS</span>
                                 <span class="text-2xl font-black text-sky-500" id="metric-pemas">0</span>
                             </div>
                         </div>
@@ -208,8 +202,8 @@
                         <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex-1 flex flex-col min-h-[300px]">
                             <div class="flex justify-between items-center mb-4">
                                 <div>
-                                    <h3 class="font-bold text-gray-800 text-lg">Volumen de Áreas</h3>
-                                    <p class="text-xs text-gray-400">Distribución general de desistimientos</p>
+                                    <h3 class="font-bold text-gray-800 text-lg">Distribución por Área</h3>
+                                    <p class="text-xs text-gray-400">Volumen comparativo de desistimientos</p>
                                 </div>
                                 <i class="fa-solid fa-chart-simple text-indigo-500 bg-indigo-50 p-2 rounded-lg"></i>
                             </div>
@@ -221,44 +215,32 @@
 
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col lg:col-span-1 h-full">
                         <div class="flex justify-between items-center mb-6">
-                            <h3 class="font-bold text-gray-800 text-lg">Distribución</h3>
-                            <i class="fa-solid fa-circle-info text-gray-400 cursor-pointer"></i>
+                            <h3 class="font-bold text-gray-800 text-lg">Tipos de Examen</h3>
+                            <i class="fa-solid fa-circle-info text-gray-400"></i>
                         </div>
-                        
-                        <div class="relative h-48 w-full flex justify-center mb-8">
+                        <div class="relative h-44 w-full flex justify-center mb-6">
                             <canvas id="chartRightDoughnut"></canvas>
                         </div>
-
-                        <h3 class="font-bold text-gray-800 mb-4 text-sm uppercase tracking-wider">Control de Calidad</h3>
+                        <h3 class="font-bold text-gray-800 mb-3 text-xs uppercase tracking-wider">Auditoría de Documentos</h3>
                         <div id="right-summary-list" class="flex flex-col gap-3">
-                            <div class="text-center text-sm text-gray-400 py-4">Esperando datos...</div>
+                            <div class="text-center text-sm text-gray-400 py-4">Esperando sincronización...</div>
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
-
     </main>
 
     <script>
-        // Variables Globales de Datos
         let datosGlobales = []; 
-
-        // Variables Gráficos Main
         let myBarChart, myAreaChart;
-        
-        // Variables Gráficos Folder
         let chartCenterMain, chartRightDoughnut;
         const chartColors = ['#6366f1', '#ec4899', '#14b8a6', '#f59e0b', '#8b5cf6', '#ef4444', '#0ea5e9', '#10b981', '#f43f5e', '#64748b'];
         const softColors = ['bg-indigo-100 text-indigo-500', 'bg-pink-100 text-pink-500', 'bg-teal-100 text-teal-500', 'bg-amber-100 text-amber-500', 'bg-purple-100 text-purple-500'];
         const fillColors = ['bg-indigo-500', 'bg-pink-500', 'bg-teal-500', 'bg-amber-500', 'bg-purple-500'];
 
         document.addEventListener('DOMContentLoaded', function() {
-            
-            /* ==========================================
-               SISTEMA DE NAVEGACIÓN (VISTAS)
-               ========================================== */
+            // Manejo de Vistas e Interfaz
             const btnNavMain = document.getElementById('btn-nav-main');
             const btnNavFolder = document.getElementById('btn-nav-folder');
             const viewMain = document.getElementById('view-main');
@@ -275,7 +257,6 @@
                     viewMain.classList.add('hidden'); viewMain.classList.remove('flex');
                     btnNavFolder.className = "w-10 h-10 rounded-xl flex items-center justify-center active-icon text-lg shadow-md shadow-indigo-200 cursor-pointer transition";
                     btnNavMain.className = "w-10 h-10 rounded-xl flex items-center justify-center text-gray-500 sidebar-icon text-lg cursor-pointer transition";
-                    
                     if(chartCenterMain) chartCenterMain.resize();
                     if(chartRightDoughnut) chartRightDoughnut.resize();
                 }
@@ -284,9 +265,6 @@
             btnNavMain.addEventListener('click', () => switchView('main'));
             btnNavFolder.addEventListener('click', () => switchView('folder'));
 
-            /* ==========================================
-               FUNCIÓN SEGURA PARA EXTRAER DATOS DEL EXCEL
-               ========================================== */
             const getValueSeguro = (fila, k1, k2 = "") => {
                 const key = Object.keys(fila).find(k => {
                     const upperK = k.toUpperCase().trim();
@@ -296,19 +274,16 @@
                 let val = fila[key];
                 if (val === null || val === undefined) return '-';
                 if (val instanceof Date) return val.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' });
-                return val;
+                return String(val).trim();
             };
 
-            /* ==========================================
-               INICIALIZACIÓN GRÁFICOS
-               ========================================== */
             const aplicarFiltroCasita = (termino) => {
                 const searchInput = document.getElementById('searchInput');
                 searchInput.value = termino;
                 searchInput.dispatchEvent(new Event('keyup'));
             };
 
-            // Gráficos Casita
+            // Inicialización de Gráficos de ChartJS
             const ctxBar = document.getElementById('barChartEstados').getContext('2d');
             myBarChart = new Chart(ctxBar, {
                 type: 'bar',
@@ -329,35 +304,21 @@
                 }
             });
 
-            // Gráficos Carpeta
             chartCenterMain = new Chart(document.getElementById('chartCenterMain').getContext('2d'), {
                 type: 'bar',
                 data: { labels: ['Esperando datos...'], datasets: [{ data: [0], backgroundColor: ['#e2e8f0'], borderRadius: 6, barPercentage: 0.6 }] },
-                options: {
-                    responsive: true, 
-                    maintainAspectRatio: false, 
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        x: { grid: { display: false } },
-                        y: { border: { dash: [4, 4] }, grid: { color: '#f3f4f6' } }
-                    }
-                }
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { border: { dash: [4, 4] }, grid: { color: '#f3f4f6' } } } }
             });
 
             chartRightDoughnut = new Chart(document.getElementById('chartRightDoughnut').getContext('2d'), {
                 type: 'doughnut',
                 data: { labels: ['EMO', 'EMPO', 'PEMAS', 'OTROS'], datasets: [{ data: [0,0,0,0], backgroundColor: ['#f43f5e', '#f59e0b', '#0ea5e9', '#c4b5fd'], borderWidth: 0 }] },
-                options: { 
-                    responsive: true, 
-                    maintainAspectRatio: false, 
-                    cutout: '75%',
-                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } } 
-                }
+                options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 8, font: { size: 10 } } } } }
             });
 
-            /* ==========================================
-               INTEGRACIÓN CON GOOGLE DRIVE (MEJORADA)
-               ========================================== */
+            /* =====================================================================
+               SINCRO DRIVE INTEGRADA
+               ===================================================================== */
             const btnSyncDrive = document.getElementById('btn-sync-drive');
             const btnConfigDrive = document.getElementById('btn-config-drive');
             const syncText = document.getElementById('sync-text');
@@ -368,82 +329,72 @@
             }
 
             async function fetchFromGoogleDrive(sheetId) {
-                // Cambiado endpoint gviz por export?format=csv para evitar bloqueos de CORS
-                const url = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv`;
+                if(!sheetId || sheetId.trim() === "") return;
+                const url = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=xlsx`;
                 
                 try {
-                    syncText.innerText = "Sincronizando...";
+                    syncText.innerText = "Conectando...";
                     btnSyncDrive.classList.add('opacity-75', 'cursor-wait');
 
                     const response = await fetch(url);
-                    if (!response.ok) throw new Error("No se pudo obtener el archivo. Revisa que el enlace sea público ('Cualquier persona con el enlace puede leer').");
+                    if (!response.ok) throw new Error("Error de red.");
 
-                    const csvText = await response.text();
+                    const arrayBuffer = await response.arrayBuffer();
+                    const workbook = XLSX.read(new Uint8Array(arrayBuffer), {type: 'array', cellDates: true});
                     
-                    const workbook = XLSX.read(csvText, {type: 'string', cellDates: true});
-                    const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-                    const jsonData = XLSX.utils.sheet_to_json(worksheet, {defval: "-"});
-                    
-                    if(jsonData.length > 0) {
-                        datosGlobales = jsonData; 
+                    let nombresHojas = workbook.SheetNames;
+                    let hojaMatrizName = nombresHojas.find(n => n.toUpperCase().includes('MATRIZ') || n.toUpperCase().includes('SEGUIMIENTO')) || nombresHojas[0];
+                    let hojaDesestimName = nombresHojas.find(n => n.toUpperCase().includes('DESESTIM') || n.toUpperCase().includes('DESIST')) || nombresHojas[0];
+
+                    let dataMatriz = XLSX.utils.sheet_to_json(workbook.Sheets[hojaMatrizName], {defval: "-", blankrows: false});
+                    let dataDesestim = XLSX.utils.sheet_to_json(workbook.Sheets[hojaDesestimName], {defval: "-", blankrows: false});
+
+                    if(dataMatriz.length > 0) {
+                        datosGlobales = dataMatriz; 
                         procesarDatosMain(datosGlobales); 
-                        procesarDatosDesestimiento(datosGlobales); 
-                    } else {
-                        alert("⚠️ El archivo de Google Sheets se leyó, pero parece no tener filas con información.");
+                        procesarDatosDesestimiento(dataDesestim.length > 0 ? dataDesestim : dataMatriz);
+                        localStorage.setItem('googleSheetId', sheetId);
                     }
                 } catch (error) {
                     console.error(error);
-                    alert("❌ Error al sincronizar: " + error.message);
+                    document.getElementById('table-body-datos').innerHTML = `
+                        <tr><td colspan="10" class="px-5 py-24 text-center text-red-500 font-medium">
+                        <i class="fa-solid fa-triangle-exclamation text-5xl mb-4"></i><br>
+                        No se pudo sincronizar automáticamente. Verifica que el archivo de Drive sea público.
+                        </td></tr>`;
                 } finally {
-                    syncText.innerText = "Sincronizar Drive";
+                    syncText.innerText = "Sincronizar Cloud";
                     btnSyncDrive.classList.remove('opacity-75', 'cursor-wait');
                 }
             }
 
             btnSyncDrive.addEventListener('click', () => {
-                let savedSheetId = localStorage.getItem('googleSheetId');
-                if (!savedSheetId) {
-                    let input = prompt("Pega aquí el ENLACE COMPLETO o el ID de tu Google Sheet:\n(El archivo debe estar compartido públicamente como Lector)");
-                    if (input && input.trim() !== "") {
-                        let idLimpio = extraerId(input);
-                        localStorage.setItem('googleSheetId', idLimpio);
-                        fetchFromGoogleDrive(idLimpio);
-                    }
-                } else {
-                    fetchFromGoogleDrive(savedSheetId);
-                }
+                let savedSheetId = localStorage.getItem('googleSheetId') || '1F0gIGfeOiy06QPh3zDqjFjH4CIfMRAj6p-5yHw2zLmA';
+                fetchFromGoogleDrive(savedSheetId);
             });
 
             btnConfigDrive.addEventListener('click', () => {
-                let savedSheetId = localStorage.getItem('googleSheetId') || "";
-                let input = prompt("Configuración de Nube:\nBorra y pega un nuevo ENLACE o ID de Google Sheets:", savedSheetId);
-                if (input !== null) {
-                    let idLimpio = extraerId(input);
-                    localStorage.setItem('googleSheetId', idLimpio);
-                    if (idLimpio !== "") fetchFromGoogleDrive(idLimpio);
+                let savedSheetId = localStorage.getItem('googleSheetId') || '1F0gIGfeOiy06QPh3zDqjFjH4CIfMRAj6p-5yHw2zLmA';
+                let input = prompt("Modificar enlace de origen Google Sheets:", savedSheetId);
+                if (input !== null && input.trim() !== "") {
+                    fetchFromGoogleDrive(extraerId(input));
                 }
             });
 
-            /* ==========================================
-               IMPORTACIÓN Y FILTRADO MANUAL
-               ========================================== */
             const uploadInput = document.getElementById('excel-upload');
             uploadInput.addEventListener('change', function(e) {
                 const file = e.target.files[0];
                 if (!file) return;
-
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     const data = new Uint8Array(e.target.result);
                     const workbook = XLSX.read(data, {type: 'array', cellDates: true});
-                    const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-                    const jsonData = XLSX.utils.sheet_to_json(worksheet, {defval: "-"});
-                    
-                    if(jsonData.length > 0) {
-                        datosGlobales = jsonData; 
-                        procesarDatosMain(datosGlobales); 
-                        procesarDatosDesestimiento(datosGlobales); 
-                    }
+                    let nombresHojas = workbook.SheetNames;
+                    let hojaMatrizName = nombresHojas.find(n => n.toUpperCase().includes('MATRIZ')) || nombresHojas[0];
+                    let hojaDesestimName = nombresHojas.find(n => n.toUpperCase().includes('DESESTIM')) || nombresHojas[0];
+                    datosGlobales = XLSX.utils.sheet_to_json(workbook.Sheets[hojaMatrizName], {defval: "-"});
+                    procesarDatosMain(datosGlobales);
+                    procesarDatosDesestimiento(XLSX.utils.sheet_to_json(workbook.Sheets[hojaDesestimName], {defval: "-"}));
                 };
                 reader.readAsArrayBuffer(file);
             });
@@ -454,39 +405,29 @@
             searchInput.addEventListener('keyup', function() {
                 const termino = this.value.toLowerCase().trim();
                 if(termino.length > 0) btnLimpiar.classList.remove('hidden'); else btnLimpiar.classList.add('hidden');
-                if (!datosGlobales || datosGlobales.length === 0) return;
+                if (!datosGlobales.length) return;
 
                 const datosFiltrados = datosGlobales.filter(fila => {
-                    const textoFila = Object.values(fila).map(val => {
-                        if (val === null || val === undefined) return '';
-                        if (val instanceof Date) return val.toLocaleDateString('es-PE');
-                        return String(val).toLowerCase();
-                    }).join(" ");
-                    return textoFila.includes(termino);
+                    return Object.values(fila).map(val => String(val).toLowerCase()).join(" ").includes(termino);
                 });
                 procesarDatosMain(datosFiltrados);
             });
 
-            btnLimpiar.addEventListener('click', () => {
-                searchInput.value = '';
-                btnLimpiar.classList.add('hidden');
-                procesarDatosMain(datosGlobales); 
-            });
+            btnLimpiar.addEventListener('click', () => { searchInput.value = ''; btnLimpiar.classList.add('hidden'); procesarDatosMain(datosGlobales); });
 
-            /* ==========================================
-               PROCESAR VISTA PRINCIPAL (CASITA)
-               ========================================== */
             function procesarDatosMain(datos) {
                 const tbody = document.getElementById('table-body-datos');
                 tbody.innerHTML = ''; 
-                if(datos.length === 0) { tbody.innerHTML = '<tr><td colspan="10" class="px-5 py-8 text-center text-gray-500">No se encontraron coincidencias.</td></tr>'; }
+                if(datos.length === 0) { tbody.innerHTML = '<tr><td colspan="10" class="px-5 py-8 text-center text-gray-500">Sin registros.</td></tr>'; return; }
 
-                let contPendientes = 0, contFinalizados = 0, contDesestimados = 0, contReincorporados = 0;
+                let contPendientes = 0, contFinalizados = 0, contDesestimados = 0, contOtros = 0;
                 let areasPendientes = {}; 
-                const limite = Math.min(datos.length, 500); 
+                const maxFilasMuestra = Math.min(datos.length, 600); 
 
                 for(let i = 0; i < datos.length; i++) {
                     const fila = datos[i];
+                    if(Object.values(fila).join("").toUpperCase().includes("SUMA TOTAL")) continue;
+
                     const dias = getValueSeguro(fila, "DIAS", "DÍAS");
                     const fecha = getValueSeguro(fila, "FECHA");
                     const dni = getValueSeguro(fila, "DNI", "DOC");
@@ -498,165 +439,108 @@
                     const revisado = getValueSeguro(fila, "REVISADO", "LECTURADO");
                     const auditado = getValueSeguro(fila, "AUDITADO");
 
-                    const textoAnálisis = (String(estadoOriginal) + " " + String(pendiente) + " " + String(area)).toUpperCase();
-                    let estadoHtml = ''; let etiquetaTexto = estadoOriginal !== '-' ? estadoOriginal : 'Sin Estado'; let esPendiente = false;
+                    const txtControl = (estadoOriginal + " " + pendiente + " " + area).toUpperCase();
+                    let estadoHtml = ''; let txtTag = estadoOriginal !== '-' ? estadoOriginal : 'Pendiente'; let esPend = false;
 
-                    if (textoAnálisis.includes('DESESTIM') || textoAnálisis.includes('DESIST')) {
-                        contDesestimados++; etiquetaTexto = 'Desestimado'; estadoHtml = `<span class="bg-blue-100 text-blue-800 px-4 py-1.5 rounded-full text-xs font-bold border border-blue-200">${etiquetaTexto}</span>`;
-                    } else if (textoAnálisis.includes('FINALIZADO') || textoAnálisis.includes('COMPLET') || textoAnálisis.includes('CERRADO')) {
-                        contFinalizados++; etiquetaTexto = 'Finalizado'; estadoHtml = `<span class="bg-green-100 text-green-800 px-4 py-1.5 rounded-full text-xs font-bold border border-green-200">${etiquetaTexto}</span>`;
-                    } else if (textoAnálisis.includes('REINCORPORA')) {
-                        contReincorporados++; etiquetaTexto = 'Reincorporado'; estadoHtml = `<span class="bg-purple-100 text-purple-800 px-4 py-1.5 rounded-full text-xs font-bold border border-purple-200">${etiquetaTexto}</span>`;
+                    if (txtControl.includes('DESESTIM') || txtControl.includes('DESIST')) {
+                        contDesestimados++; txtTag = 'Desestimado'; estadoHtml = `<span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-bold border border-blue-200">${txtTag}</span>`;
+                    } else if (txtControl.includes('FINALIZADO') || txtControl.includes('COMPLET') || txtControl.includes('CERRADO')) {
+                        contFinalizados++; txtTag = 'Finalizado'; estadoHtml = `<span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold border border-green-200">${txtTag}</span>`;
                     } else {
-                        contPendientes++; esPendiente = true; etiquetaTexto = estadoOriginal !== '-' ? estadoOriginal : 'Pendiente'; estadoHtml = `<span class="bg-yellow-100 text-yellow-800 px-4 py-1.5 rounded-full text-xs font-bold border border-yellow-300">${etiquetaTexto}</span>`;
+                        contPendientes++; esPend = true; txtTag = estadoOriginal !== '-' ? estadoOriginal : 'Pendiente'; estadoHtml = `<span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs font-bold border border-yellow-300">${txtTag}</span>`;
                     }
 
-                    if (esPendiente) {
-                        let nArea = String(area).trim(); if(nArea === '-' || nArea === '') nArea = 'Sin Área';
-                        areasPendientes[nArea] = (areasPendientes[nArea] || 0) + 1;
+                    if (esPend) {
+                        let aClean = area.trim(); if(aClean === '-' || aClean === '') aClean = 'Sin Área';
+                        areasPendientes[aClean] = (areasPendientes[aClean] || 0) + 1;
                     }
 
-                    if (i < limite) {
-                        let diasClass = "font-medium text-gray-700"; let dNum = parseInt(dias);
-                        if (!isNaN(dNum)) { if(dNum > 0) diasClass = "font-bold text-red-600"; else if(dNum === 0) diasClass = "font-bold text-green-600"; }
+                    if (i < maxFilasMuestra) {
+                        let claseDias = "font-medium text-gray-700"; let dNum = parseInt(dias);
+                        if (!isNaN(dNum)) { if(dNum > 30) claseDias = "font-bold text-red-600"; else if(dNum > 0) claseDias = "font-semibold text-amber-600"; else claseDias = "text-green-600 font-bold"; }
+                        const mark = (v) => { let s = String(v).toUpperCase().trim(); return (s==='SI'||s==='SÍ'||s==='OK'||s==='1') ? '<i class="fa-solid fa-circle-check text-green-500 text-base"></i>' : '<i class="fa-solid fa-circle-xmark text-gray-300 text-base"></i>'; };
                         
-                        const icon = (v) => { let s = String(v).toUpperCase().trim(); return (s==='SI'||s==='SÍ'||s==='OK'||s==='1') ? '<i class="fa-solid fa-check text-green-500"></i>' : (s==='NO'||s==='0'||s==='-') ? '<i class="fa-solid fa-xmark text-red-400"></i>' : v; };
-                        
-                        const tr = document.createElement('tr'); tr.className = "hover:bg-indigo-50 border-b border-gray-100"; 
-                        tr.innerHTML = `<td class="px-5 py-3 ${diasClass} text-center">${dias}</td><td class="px-5 py-3">${fecha}</td><td class="px-5 py-3 font-medium">${dni}</td><td class="px-5 py-3 truncate max-w-[150px]" title="${examen}">${examen}</td><td class="px-5 py-3 font-bold truncate max-w-[200px]" title="${paciente}">${paciente}</td><td class="px-5 py-3">${area}</td><td class="px-5 py-3 truncate max-w-[150px] text-gray-500">${pendiente}</td><td class="px-5 py-3 text-center">${estadoHtml}</td><td class="px-5 py-3 text-center">${icon(revisado)}</td><td class="px-5 py-3 text-center">${icon(auditado)}</td>`;
+                        const tr = document.createElement('tr'); tr.className = "hover:bg-indigo-50/50 border-b border-gray-100 transition"; 
+                        tr.innerHTML = `<td class="px-5 py-3 ${claseDias} text-center">${dias}</td><td class="px-5 py-3">${fecha}</td><td class="px-5 py-3 font-mono text-xs">${dni}</td><td class="px-5 py-3 truncate max-w-[140px]" title="${examen}">${examen}</td><td class="px-5 py-3 font-semibold truncate max-w-[180px] text-gray-900" title="${paciente}">${paciente}</td><td class="px-5 py-3 truncate max-w-[140px]">${area}</td><td class="px-5 py-3 truncate max-w-[140px] text-gray-500">${pendiente}</td><td class="px-5 py-3 text-center">${estadoHtml}</td><td class="px-5 py-3 text-center">${mark(revisado)}</td><td class="px-5 py-3 text-center">${mark(auditado)}</td>`;
                         tbody.appendChild(tr);
                     }
                 }
 
-                document.getElementById('kpi-total').innerText = datos.length; document.getElementById('kpi-pendientes').innerText = contPendientes; document.getElementById('kpi-finalizados').innerText = contFinalizados; document.getElementById('kpi-desestimados').innerText = contDesestimados;
-                myBarChart.data.datasets[0].data = [contPendientes, contFinalizados, contDesestimados, contReincorporados]; myBarChart.update();
+                document.getElementById('kpi-total').innerText = datos.length; 
+                document.getElementById('kpi-pendientes').innerText = contPendientes; 
+                document.getElementById('kpi-finalizados').innerText = contFinalizados; 
+                document.getElementById('kpi-desestimados').innerText = contDesestimados;
 
-                const sortAreas = Object.keys(areasPendientes).sort((a, b) => areasPendientes[b] - areasPendientes[a]);
-                if (sortAreas.length) { myAreaChart.data.labels = sortAreas; myAreaChart.data.datasets[0].data = sortAreas.map(a => areasPendientes[a]); myAreaChart.data.datasets[0].backgroundColor = chartColors.slice(0, sortAreas.length); } 
-                else { myAreaChart.data.labels = ['Sin Pendientes']; myAreaChart.data.datasets[0].data = [0]; myAreaChart.data.datasets[0].backgroundColor = ['#e2e8f0']; }
+                myBarChart.data.datasets[0].data = [contPendientes, contFinalizados, contDesestimados, contOtros]; 
+                myBarChart.update();
+
+                const sorted = Object.keys(areasPendientes).sort((a, b) => areasPendientes[b] - areasPendientes[a]);
+                if (sorted.length) { myAreaChart.data.labels = sorted.slice(0, 10); myAreaChart.data.datasets[0].data = sorted.slice(0, 10).map(a => areasPendientes[a]); myAreaChart.data.datasets[0].backgroundColor = chartColors.slice(0, sorted.length); } 
                 myAreaChart.update();
             }
 
-            /* ==========================================
-               PROCESAR VISTA CARPETA (DASHBOARD)
-               ========================================== */
             function procesarDatosDesestimiento(datos) {
-                let totalDesestimados = 0;
-                let contadoresExamen = { EMO: 0, EMPO: 0, PEMAS: 0, OTROS: 0 };
-                let sustento = { SI: 0, NO: 0 };
-                let auditado = { SI: 0, NO: 0 };
-                let conteoAreas = {};
+                let totalDes = 0;
+                let tExamen = { EMO: 0, EMPO: 0, PEMAS: 0, OTROS: 0 };
+                let sustento = { SI: 0, NO: 0 }; let aud = { SI: 0, NO: 0 }; let mapAreas = {};
 
                 datos.forEach(fila => {
-                    let areaDesistimiento = String(getValueSeguro(fila, "DESISTIMIENTO", "DESESTIMIENTO")).trim();
-                    let estado = String(getValueSeguro(fila, "ESTADO")).toUpperCase();
-                    let esDesestimado = (areaDesistimiento !== '-' && areaDesistimiento !== '') || estado.includes('DESESTIM') || estado.includes('DESIST');
+                    let aDes = getValueSeguro(fila, "DESISTIMIENTO", "DESESTIMIENTO");
+                    let est = getValueSeguro(fila, "ESTADO").toUpperCase();
+                    let esDes = (aDes !== '-' && aDes !== '') || est.includes('DESESTIM') || est.includes('DESIST');
 
-                    if (esDesestimado) {
-                        totalDesestimados++;
+                    if (esDes) {
+                        totalDes++;
+                        let nomArea = (aDes !== '-' && aDes !== '') ? aDes : getValueSeguro(fila, "AREA", "ÁREA");
+                        if(nomArea === '-' || nomArea === '') nomArea = 'Por Clasificar';
+                        mapAreas[nomArea] = (mapAreas[nomArea] || 0) + 1;
 
-                        let nombreArea = areaDesistimiento !== '-' && areaDesistimiento !== '' ? areaDesistimiento : String(getValueSeguro(fila, "AREA", "ÁREA")).trim();
-                        if (nombreArea === '-' || nombreArea === '') nombreArea = 'No Especificado';
-                        conteoAreas[nombreArea] = (conteoAreas[nombreArea] || 0) + 1;
+                        let examen = getValueSeguro(fila, "EXAMEN", "TIPO").toUpperCase();
+                        if (examen.includes('EMO')) tExamen.EMO++;
+                        else if (examen.includes('EMPO')) tExamen.EMPO++;
+                        else if (examen.includes('PEMAS')) tExamen.PEMAS++;
+                        else tExamen.OTROS++;
 
-                        let tipoExamen = String(getValueSeguro(fila, "TIPO DE EXAMEN", "EXAMEN")).toUpperCase().trim();
-                        if (tipoExamen.includes('EMO')) contadoresExamen.EMO++;
-                        else if (tipoExamen.includes('EMPO')) contadoresExamen.EMPO++;
-                        else if (tipoExamen.includes('PEMAS')) contadoresExamen.PEMAS++;
-                        else contadoresExamen.OTROS++;
-
-                        let hojaSus = String(getValueSeguro(fila, "HOJA SUSTENTO", "SUSTENTO")).toUpperCase().trim();
-                        if (hojaSus.includes('SI') || hojaSus === 'SÍ') sustento.SI++; else sustento.NO++;
-                        
-                        let aud = String(getValueSeguro(fila, "AUDITADO")).toUpperCase().trim();
-                        if (aud.includes('SI') || aud === 'SÍ') auditado.SI++; else auditado.NO++;
+                        let sus = getValueSeguro(fila, "SUSTENTO", "HOJA").toUpperCase();
+                        if (sus.includes('SI') || sus === 'SÍ' || sus === 'OK') sustento.SI++; else sustento.NO++;
+                        let audi = getValueSeguro(fila, "AUDITADO").toUpperCase();
+                        if (audi.includes('SI') || audi === 'SÍ') aud.SI++; else aud.NO++;
                     }
                 });
 
-                document.getElementById('metric-total-des').innerText = totalDesestimados;
-                document.getElementById('metric-emo').innerText = contadoresExamen.EMO;
-                document.getElementById('metric-empo').innerText = contadoresExamen.EMPO;
-                document.getElementById('metric-pemas').innerText = contadoresExamen.PEMAS;
+                document.getElementById('metric-total-des').innerText = totalDes;
+                document.getElementById('metric-emo').innerText = tExamen.EMO;
+                document.getElementById('metric-empo').innerText = tExamen.EMPO;
+                document.getElementById('metric-pemas').innerText = tExamen.PEMAS;
 
-                const sortedAreas = Object.keys(conteoAreas).sort((a, b) => conteoAreas[b] - conteoAreas[a]);
+                const sortedDes = Object.keys(mapAreas).sort((a, b) => mapAreas[b] - mapAreas[a]);
                 const leftList = document.getElementById('left-areas-list');
                 leftList.innerHTML = '';
                 
-                if (sortedAreas.length === 0) {
-                    leftList.innerHTML = '<div class="text-center text-sm text-gray-400 py-10">No hay desestimados.</div>';
-                } else {
-                    sortedAreas.slice(0, 8).forEach((area, index) => {
-                        let count = conteoAreas[area];
-                        let percent = Math.round((count / totalDesestimados) * 100);
-                        let colorClass = softColors[index % softColors.length];
-                        let fillClass = fillColors[index % fillColors.length];
+                sortedDes.slice(0, 5).forEach((area, i) => {
+                    let c = mapAreas[area]; let p = totalDes > 0 ? Math.round((c / totalDes) * 100) : 0;
+                    leftList.innerHTML += `<div class="flex items-center gap-4"><div class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm ${softColors[i % softColors.length]} flex-shrink-0"><i class="fa-solid fa-folder"></i></div><div class="flex-1 min-w-0"><div class="flex justify-between items-center mb-1"><span class="text-xs font-semibold text-gray-700 truncate pr-2">${area}</span><span class="text-xs font-bold text-gray-900">${c} u.</span></div><div class="progress-bar-bg"><div class="progress-bar-fill ${fillColors[i % fillColors.length]}" style="width: ${p}%;"></div></div></div></div>`;
+                });
 
-                        leftList.innerHTML += `
-                            <div class="flex items-center gap-4">
-                                <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg ${colorClass} flex-shrink-0">
-                                    <i class="fa-solid fa-folder"></i>
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex justify-between items-center mb-1">
-                                        <span class="text-sm font-semibold text-gray-800 truncate pr-2">${area}</span>
-                                        <span class="text-xs font-bold text-gray-500">${percent}%</span>
-                                    </div>
-                                    <div class="progress-bar-bg">
-                                        <div class="progress-bar-fill ${fillClass}" style="width: ${percent}%;"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                    });
-                }
-
-                if (sortedAreas.length > 0) {
-                    chartCenterMain.data.labels = sortedAreas.slice(0, 6);
-                    chartCenterMain.data.datasets[0].data = sortedAreas.slice(0, 6).map(a => conteoAreas[a]);
-                    chartCenterMain.data.datasets[0].backgroundColor = chartColors.slice(0, 6);
-                } else {
-                    chartCenterMain.data.labels = ['Sin datos'];
-                    chartCenterMain.data.datasets[0].data = [0];
-                }
+                chartCenterMain.data.labels = sortedDes.slice(0, 6);
+                chartCenterMain.data.datasets[0].data = sortedDes.slice(0, 6).map(a => mapAreas[a]);
+                chartCenterMain.data.datasets[0].backgroundColor = chartColors.slice(4, 10);
                 chartCenterMain.update();
 
-                chartRightDoughnut.data.datasets[0].data = [
-                    contadoresExamen.EMO, contadoresExamen.EMPO, contadoresExamen.PEMAS, contadoresExamen.OTROS
-                ];
+                chartRightDoughnut.data.datasets[0].data = [tExamen.EMO, tExamen.EMPO, tExamen.PEMAS, tExamen.OTROS];
                 chartRightDoughnut.update();
 
-                const rightList = document.getElementById('right-summary-list');
-                rightList.innerHTML = `
-                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-500 flex items-center justify-center"><i class="fa-solid fa-file-signature"></i></div>
-                            <span class="text-sm font-medium text-gray-700">Con Sustento</span>
-                        </div>
-                        <span class="font-bold text-gray-800">${sustento.SI}</span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-full bg-red-100 text-red-500 flex items-center justify-center"><i class="fa-solid fa-file-circle-xmark"></i></div>
-                            <span class="text-sm font-medium text-gray-700">Sin Sustento</span>
-                        </div>
-                        <span class="font-bold text-gray-800">${sustento.NO}</span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100 mt-2">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-500 flex items-center justify-center"><i class="fa-solid fa-clipboard-check"></i></div>
-                            <span class="text-sm font-medium text-gray-700">Auditados</span>
-                        </div>
-                        <span class="font-bold text-gray-800">${auditado.SI}</span>
-                    </div>
-                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-500 flex items-center justify-center"><i class="fa-solid fa-triangle-exclamation"></i></div>
-                            <span class="text-sm font-medium text-gray-700">Falta Auditar</span>
-                        </div>
-                        <span class="font-bold text-gray-800">${auditado.NO}</span>
-                    </div>
-                `;
+                document.getElementById('right-summary-list').innerHTML = `
+                    <div class="flex items-center justify-between p-2.5 bg-gray-50 rounded-xl border border-gray-100 text-xs"><span class="font-medium text-gray-700">📄 Firma / Hoja Sustento</span><span class="font-bold text-emerald-600">${sustento.SI} Sí / ${sustento.NO} No</span></div>
+                    <div class="flex items-center justify-between p-2.5 bg-gray-50 rounded-xl border border-gray-100 text-xs"><span class="font-medium text-gray-700">🔎 Casos Auditados</span><span class="font-bold text-indigo-600">${aud.SI} OK</span></div>`;
             }
+
+            // ==========================================
+            // IMPLEMENTACIÓN DE AUTO-CARGA PREESTABLECIDA
+            // ==========================================
+            const ID_FIJO_NUBE = '1F0gIGfeOiy06QPh3zDqjFjH4CIfMRAj6p-5yHw2zLmA';
+            localStorage.setItem('googleSheetId', ID_FIJO_NUBE);
+            fetchFromGoogleDrive(ID_FIJO_NUBE);
         });
     </script>
 </body>
